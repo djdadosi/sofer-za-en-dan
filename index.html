@@ -22,7 +22,7 @@ canvas{display:block}
 #legenda .cel{grid-column:1/-1;justify-content:space-between;padding-bottom:4px}
 #sporocilo{position:fixed;top:22px;left:50%;transform:translateX(-50%);max-width:min(560px,50vw);padding:10px 20px;background:#ffc61a;color:#17181a;border-radius:10px;font-size:19px;font-weight:600;text-align:center;opacity:0;transition:opacity .4s}
 #opozorilo{position:fixed;left:22px;top:166px;max-width:270px;padding:8px 16px;border-radius:10px;font-size:16px;font-weight:600;opacity:0;transition:opacity .3s;background:rgba(18,20,22,.72)}
-#opozorilo.trk{background:#b3261e}#opozorilo.hup{background:#e8702a;color:#fff}#opozorilo.hup::before{content:'TUUU! ';font-weight:800}#opozorilo.rob{background:#ffc61a;color:#17181a}
+#opozorilo.trk,#opozorilo.mimo,#sporocilo.rdece{background:#b3261e;color:#fff}#opozorilo.hup{background:#e8702a;color:#fff}#opozorilo.hup::before{content:'TUUU! ';font-weight:800}#opozorilo.rob{background:#ffc61a;color:#17181a}
 #otr{display:inline-block;transform-origin:right center}#otr.pok{animation:pok .45s}
 @keyframes pok{35%{transform:scale(1.7);color:#ffc61a}}
 #konec{position:fixed;inset:0;display:grid;place-items:center;background:rgba(18,20,22,.45)}
@@ -934,7 +934,7 @@ function narediStavbe() {
         const H = 4.2, ru = '#ecc932', ze = '#4f8f3a'; daj(B, kvader(w, H + 3, d, 0, H / 2 - 1.5, 0, ru), kvader(w + .1, .9, d + .1, 0, .1, 0, '#4a4d4c')); dvokapnica(B, w, d, H, 4.6, '#6b5147', ru); for (const e of [-6, 5]) daj(B, kvader(1.2, 1.1, 1.2, e, H + 4.4, 0, '#7d7a74'));
         const L = B.clone().multiply(M(0, 0, zs)); daj(L, kvader(w, .3, .1, 0, 3.55, 0, ze)); for (const x of [-10.6, -5.4]) { daj(L, kvader(4, 3.1, .12, x, 1.55, 0, '#3d4446'), kvader(3.7, 2.9, .18, x, 1.5, 0, '#eef0ee')); for (let q = 1; q < 6; q++) daj(L, kvader(3.7, .03, .21, x, q * .48, 0, '#c5c8c6')); } daj(L, kvader(2.2, 3.5, .5, -1.6, 1.75, .1, '#efeeea')); for (let q = 0; q < 9; q++) daj(L, kvader(2.24, .03, .54, -1.6, .3 + q * .38, .1, '#cfcdc6'));
         daj(L, kvader(3, 2.6, .14, 1.4, 1.35, 0, '#f3f4f0')); for (const x of [.7, 2.1]) daj(L, kvader(1.25, 2.35, .2, x, 1.3, 0, '#54727c')); for (const x of [5.6, 9.6]) { daj(L, kvader(2.9, 1.8, .14, x, 1.9, 0, ze), kvader(2.6, 1.55, .2, x, 1.9, 0, '#5a7580')); }
-        const N = L.clone().multiply(M(4.6, .3, 5.3)); daj(N, kvader(9.6, .56, 9, 0, 4.5, 0, '#f2f4ec'), kvader(9.3, .04, 8.7, 0, 3.94, 0, '#dfe3d6'), kvader(9.7, .3, 9.1, 0, 4.1, 0, '#a6cc3a'), kvader(9.2, .1, 8.6, 0, 4.8, 0, '#8c9190')); for (let q = 0; q < 6; q++) daj(N, kvader(9.3, .1, .12, 0, 3.92, -3.6 + q * 1.45, '#3d7a4a')); for (const e of [-1.6, 2]) daj(N, kvader(2.4, .06, .22, 0, 3.88, e, '#fdfdf6'));
+        const N = L.clone().multiply(M(4.6, .3, 5.3)); daj(N, kvader(9.6, .56, 9, 0, 4.5, 0, '#f2f4ec'), { g: new T.PlaneGeometry(9.62, 8.92), m: M(0, 3.93, 0, Math.PI / 2), c: '#dfe3d6' }, kvader(9.7, .3, 9.1, 0, 4.1, 0, '#a6cc3a'), kvader(9.2, .1, 8.6, 0, 4.8, 0, '#8c9190')); for (let q = 0; q < 6; q++) daj(N, kvader(8.5, .13, .12, 0, 3.875, -3.6 + q * 1.45, '#3d7a4a')); for (const e of [-1.6, 2]) daj(N, kvader(2.4, .06, .22, 0, 3.88, e, '#fdfdf6'));
         for (const x of [-3.4, 3.4]) daj(N, kvader(.3, 4.4, .3, x, 1.75, -1.9, '#2f7a43'), kvader(.6, .16, .6, x, -.08, -1.9, '#2f7a43')); daj(N, kvader(8.6, .2, 1.5, 0, -.2, -1.9, '#c4c2ba')); for (const x of [-1.5, 1.5]) { daj(N, kvader(1.2, 1.9, .6, x, .8, -1.9, '#e9ebea'), kvader(.9, .5, .66, x, 1.35, -1.9, '#2c3436'), kvader(1.22, .3, .62, x, .1, -1.9, '#2f7a43'), kvader(1.3, .16, .7, x, 1.82, -1.9, '#a6cc3a')); for (let q = 0; q < 3; q++) daj(N, kvader(.09, .34, .1, x - .32 + q * .32, .72, -1.54, ['#1c1e20', '#2f7a43', '#1c1e20'][q]), kvader(.05, .7, .05, x - .32 + q * .32, .35, -1.55, '#26282a')); }
         for (const [ry, z, x, W] of [[0, 4.57, 0, 6], [Math.PI, -4.57, 0, 6], [-Math.PI / 2, 0, -4.87, 5.6], [Math.PI / 2, 0, 4.87, 5.6]]) { const p = new T.Mesh(new T.PlaneGeometry(W, .48), new T.MeshLambertMaterial({ map: napis('BENCINSKA ČRPALKA', 768, 64, '#f2f4ec', '#2f7a43') })); p.applyMatrix4(N.clone().multiply(M(x, 4.51, z, 0, ry))); scene.add(p); } continue; }
       if (kje(-4.6, -191.5)) { // kulturni dom: rumena stavba s teraso pod čelom
@@ -2017,7 +2017,16 @@ const naprej = s => ((s - b.zadnji * KOR) % DOLZ + DOLZ) % DOLZ;
 // Opozorila o vožnji (trki, zvok) imajo svoj prostor in se ob postaji ne prikazujejo, da ne motijo vkrcanja.
 let opozT = 0; const obPostaji = () => stojiZaradiOtrok() || (igra.cilj && Math.abs(igra.razd) < 30);
 function opozori(t, vrsta = 'trk', cas = 2.4) { if (vrsta === 'trk' && (obPostaji() || zapT > 0)) return; const e = el('opozorilo'); e.textContent = t; e.className = vrsta; e.style.opacity = 1; opozT = cas; }
-let sporT = 0; function sporoci(t, cas = 3.5) { const e = el('sporocilo'); e.textContent = t; e.style.opacity = 1; sporT = cas; }
+const stPostaje = p => postaje.indexOf(p) + 1;
+function nastejPostaje(t) { const s = t.map(stPostaje).sort((a, b) => a - b), z = s.length > 1 ? s.slice(0, -1).join(', ') + ' in ' + s[s.length - 1] : s[0]; return `${s.length === 1 ? 'postajo' : s.length === 2 ? 'postaji' : 'postaje'} ${z}`; }
+function izpuscene(ost) { // rdeče opozorilo ob strani, ko zapelješ mimo postaje; pred šolo pa seznam postaj, kamor se je treba vrniti
+  const g = igra, e = el('opozorilo'), mimo = g.stanje === 'vozi' && ost.length && g.cilj !== SOLA && g.razd < -10 && g.razd > -58;
+  if (mimo) { if (e.className !== 'mimo' || opozT <= 0) { sporT = 0; el('sporocilo').style.opacity = 0; } if (e.className === 'mimo' || opozT <= 0) { opozori(`Zapeljal si mimo postaje ${stPostaje(g.cilj)}! ${g.jutro ? 'Otroci še čakajo' : 'Otroci morajo izstopiti'} – zapelji vzvratno`, 'mimo', .4); } } else if (e.className === 'mimo' && opozT > 0) { opozT = 0; e.style.opacity = 0; }
+  const d = Math.hypot(b.x - SOLA.x, b.z - SOLA.z); if (d > 110) g.sel = true; if (d > 45) g.opomnil = false;
+  if (el('sporocilo').className === 'rdece' && sporT > 0 && d < 24) sporT = Math.max(sporT, 1.5); // ostane, dokler stojiš pred šolo
+  if (g.stanje === 'vozi' && g.sel && !g.opomnil && ost.length && d < 24) { g.opomnil = true; sporoci(g.jutro ? `Nisi pobral vseh otrok! Vrni se na ${nastejPostaje(ost)} in poberi preostale` : `Niso še vsi doma! Vrni se na ${nastejPostaje(ost)}`, 9); el('sporocilo').className = 'rdece'; }
+}
+let sporT = 0; function sporoci(t, cas = 3.5) { const e = el('sporocilo'); e.className = ''; e.textContent = t; e.style.opacity = 1; sporT = cas; }
 function vrataTocka(odmik) { const s = Math.sin(b.smer), c = Math.cos(b.smer); return { x: b.x + s * 1.99 - c * odmik, z: b.z + c * 1.99 + s * odmik }; }
 function hodi(o, x, z, dt) { const u = o.userData, dx = x - o.position.x, dz = z - o.position.z, d = Math.hypot(dx, dz), k = Math.min(d, 2.1 * dt); if (d > .01) { o.position.x += dx / d * k; o.position.z += dz / d * k; o.rotation.y = Math.atan2(dx, dz); } u.faza += dt * 11; o.position.y = tla(o.position.x, o.position.z).h + Math.abs(Math.sin(u.faza)) * .07; o.rotation.z = Math.sin(u.faza) * .07; return d - k < .08; }
 const naMestu = p => { const s = Math.sin(p.smer), c = Math.cos(p.smer), dx = b.x - p.x, dz = b.z - p.z; return Math.abs(dx * s + dz * c) < 10 && Math.abs(dx * c - dz * s) < 2.8 && Math.cos(b.smer - p.smer) > .8; };
@@ -2033,7 +2042,7 @@ const cas = t => { t = Math.max(0, t); return `${Math.floor(t / 60)}:${String(Ma
 // čas z besedo v tožilniku: »5 minut in 50 sekund«
 const casBesedno = t => { t = Math.max(1, Math.floor(t)); const m = Math.floor(t / 60), s = t % 60; return [m && `${m} ${mnozina(m, 'minuto', 'minuti', 'minute', 'minut')}`, s && `${s} ${mnozina(s, 'sekundo', 'sekundi', 'sekunde', 'sekund')}`].filter(Boolean).join(' in '); };
 function ponastavi() { document.body.classList.remove('konec'); // vse na začetek: otroci zjutraj čakajo na postajah, popoldne pred šolo
-  pocistiDan(); Object.assign(igra, { p: null, t: 0, vrata: 0, pobrani: 0, cas: 0, konec: false, namig: null }); stTrkov = 0; zadnjiTrk = -9; odskok.y = odskok.v = 0; b.telN = b.telB = b.telNv = b.telBv = 0;
+  pocistiDan(); Object.assign(igra, { sel: false, opomnil: false, p: null, t: 0, vrata: 0, pobrani: 0, cas: 0, konec: false, namig: null }); stTrkov = 0; zadnjiTrk = -9; odskok.y = odskok.v = 0; b.telN = b.telB = b.telNv = b.telBv = 0;
   let n = 0; for (const p of postaje) { p.pobrana = false; p.otroci.forEach(o => { const u = o.userData, m = igra.jutro ? u : mestoVSoli(n++); o.visible = true; u.zunaj = false; u.vstop = u.stop = undefined; o.position.set(m.x, tla(m.x, m.z).h, m.z); o.rotation.set(0, (igra.jutro ? p.smer : SOLA.smer) + Math.PI / 2, 0); }); }
   popravi(avto.trup.children); postaviZnake(); padajo.length = 0; for (const l of trdi.values()) for (const t of l) if (t.dol) { t.dol = false; t.o.mesh.setMatrixAt(t.o.i, t.o.m4); t.o.mesh.instanceMatrix.needsUpdate = true; } for (const l of mehkiMreza.values()) for (const t of l) if (t.dol) { t.dol = false; t.mesh.setMatrixAt(t.i, t.m4); t.mesh.instanceMatrix.needsUpdate = true; }
   nastaviSvetlobo(igra.jutro ? 'jutro' : 'popoldne'); nastaviVoznika(igra.voznik); el('konec').hidden = true; el('ura').hidden = !igra.jutro; el('legP').textContent = igra.jutro ? 'Otroci čakajo' : 'Postaja'; el('legO').textContent = igra.jutro ? 'Pobrani' : 'Doma'; el('legC').textContent = igra.jutro ? 'Cilj: šola' : 'Šola'; postavi(0); b.zadnji = 0; postaviPromet();
@@ -2084,7 +2093,7 @@ function potek(dt) {
   if (opozT > 0 && ((opozT -= dt) <= 0 || (el('opozorilo').className === 'trk' && obPostaji()))) { opozT = 0; el('opozorilo').style.opacity = 0; }
   const g = igra; if (g.stanje !== 'konec' && g.stanje !== 'meni') g.cas += dt; if (g.faza && g.stanje !== 'meni' && g.stanje !== 'konec') { potekDneva(dt); return; }
   const ost = postaje.filter(p => !p.pobrana), D = s => { const d = naprej(s); return d > DOLZ - 60 ? d - DOLZ : d; };
-  g.cilj = ost.length ? ost.reduce((a, p) => D(p.s) < D(a.s) ? p : a) : g.jutro ? SOLA : postaje[postaje.length - 1]; g.razd = D(g.cilj.s); const mesto = g.cilj;
+  g.cilj = ost.length ? ost.reduce((a, p) => D(p.s) < D(a.s) ? p : a) : g.jutro ? SOLA : postaje[postaje.length - 1]; g.razd = D(g.cilj.s); const mesto = g.cilj; izpuscene(ost);
   if (g.stanje === 'vozi') {
     g.vrata = Math.max(0, g.vrata - dt * 2); const p = ost.find(naMestu) || (g.jutro && !ost.length && naMestu(SOLA) ? SOLA : null);
     if (p && Math.abs(b.v) < .6 && Math.abs(b.w) < .2 && vnos.plin <= 0) { g.stanje = 'odpiram'; g.p = p; g.t = 0; g.namig = null; b.vx = b.vz = b.v = b.w = 0; sporoci(p === SOLA ? 'V šoli smo! Otroci izstopajo …' : g.jutro ? `${otrok(p.n)} ${mnozina(p.n, 'vstopa', 'vstopata', 'vstopajo', 'vstopa')} – počakaj, da so vsi varno na avtobusu` : `${otrok(p.n)} ${mnozina(p.n, 'izstopa', 'izstopata', 'izstopajo', 'izstopa')} – počakaj, da so vsi varno ob cesti`, 60); }
@@ -2229,9 +2238,9 @@ function risiZemljevid() {
   if (igra.razd > 4 && igra.stanje !== 'konec') crta(g, b.zadnji, Math.round(igra.razd / KOR), '#ff9d00', 4); // pot do naslednjega cilja
   const vseh = !postaje.some(p => !p.pobrana), u = 1 + .22 * Math.sin(uCas.value * 5);
   ikona(g, 'cilj', zx(SOLA.x), zy(SOLA.z) - 9, vseh && igra.jutro ? 8 * u : 7);
-  for (const p of postaje) ikona(g, p.pobrana ? 'ok' : 'postaja', zx(p.x), zy(p.z), igra.cilj === p ? 7 * u : 6);
+  for (const p of postaje) { const r = igra.cilj === p ? 7.6 * u : 7; ikona(g, p.pobrana ? 'ok' : 'postaja', zx(p.x), zy(p.z), r); if (!p.pobrana) { g.fillStyle = '#17181a'; g.font = `bold ${(r * 1.45).toFixed(1)}px Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(stPostaje(p), zx(p.x), zy(p.z) + .6); } }
   ikona(g, 'ti', zx(b.x), zy(b.z), 6.5, Math.PI - b.smer);
-  const m = Math.round(Math.abs(igra.razd) / 10) * 10, ime = igra.cilj === SOLA ? 'Do šole' : 'Do postaje';
+  const m = Math.round(Math.abs(igra.razd) / 10) * 10, ime = igra.cilj === SOLA ? 'Do šole' : `Do postaje ${stPostaje(igra.cilj)}`;
   el('kam').textContent = igra.stanje !== 'vozi' ? 'Avtobus stoji' : igra.razd < -9 ? 'Zapeljal si mimo – vzvratno!' : naMestu(igra.cilj) ? 'Ustavi tukaj' : `${ime}: ${m} m`; el('otr').textContent = `${igra.pobrani} / ${VSEH}`;
 }
 
