@@ -70,6 +70,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #nalagam h1{font-size:44px;margin:0 0 6px;font-weight:700}@keyframes blizje{from{transform:scale(.86)}to{transform:scale(1.32)}}#nalagam>div{animation:blizje 14s cubic-bezier(.16,.55,.4,1) both;will-change:transform}@media (max-height:520px){@keyframes blizje{from{transform:scale(.72)}to{transform:scale(1.04)}}}@media (max-width:520px){@keyframes blizje{from{transform:scale(.84)}to{transform:scale(1.18)}}}@media (prefers-reduced-motion:reduce){#nalagam>div{animation:none}}
 #stevecV{margin:-6px 0 0;font-size:15px;color:rgba(255,255,255,.8)}#stevecV b{color:#ffc61a}#stevecV[hidden]{display:none}body.tel #stevecV{font-size:12px;margin:-3px 0 0}#silh{display:block;width:min(560px,78vw);height:auto;margin:0 auto 30px}#silh path{fill:none;stroke:#17181a;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}#silh text{font:700 40px Georgia,"Times New Roman",serif;letter-spacing:3px;fill:#17181a}body.tel #silh{width:min(330px,52vw);margin-bottom:12px}#nalagam p{margin:0}#nalagam #podnN{font-size:24px;margin-bottom:22px}
 #podn{margin:-12px 0 6px;font-size:19px;color:#ffc61a}
+#posod{display:none;position:fixed;right:16px;bottom:16px;z-index:1;padding:7px 13px;border-radius:9px;background:#f6b90f;color:#17181a;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}body.meni:not(.premor) #posod{display:block}body.tel #posod{right:calc(8px + env(safe-area-inset-right));top:6px;bottom:auto;font-size:10.5px;padding:3px 8px;border-radius:6px}@media(max-width:900px){body:not(.tel):not(.obrnjen) #posod{bottom:auto;top:12px;right:12px;font-size:13px}}@media(max-height:790px){body:not(.tel) #zv{margin-bottom:8px}}
 #vir{position:fixed;left:8px;bottom:5px;font-size:12px;opacity:.75;text-shadow:0 1px 2px #000}
 .st{display:contents}#volan,#pedala{display:none}
 /* telefon in tablica: gumbi za dotik */
@@ -112,6 +113,7 @@ body.obrnjen{position:fixed;left:0;top:0;width:var(--s);height:var(--v);transfor
 <div id="hud"><div id="kmh">0</div><span>km/h</span></div>
 <div id="ura" hidden><div id="cas">0:00</div><span id="casT">min do pouka</span></div>
 <div id="namig"><b>↑ ↓ ← →</b> ali <b>W A S D</b> vožnja &nbsp;·&nbsp; <b>Space</b> ročna zavora &nbsp;·&nbsp; <b>R</b> nazaj na cesto &nbsp;·&nbsp; <b>M</b> zvok<br><b>H</b> hupa &nbsp;·&nbsp; <b>srednji klik</b> pogled &nbsp;·&nbsp; <b>Esc</b> meni</div>
+<div id="posod">Posodobljeno 27. 12. 2026 ob 22.58</div>
 <div id="vir">© OpenStreetMap contributors · višine: GURS (CLSS)</div>
 <div id="sporocilo" role="status"></div>
 <div id="vodnik" hidden><svg id="vodnikP" viewBox="0 0 48 48"><path d="M24 4 41 26H30v18H18V26H7z"/></svg><span id="vodnikT"></span></div>
