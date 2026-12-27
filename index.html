@@ -22,7 +22,7 @@ canvas{display:block}
 #legenda .cel{grid-column:1/-1;justify-content:space-between;padding-bottom:4px}
 #sporocilo{position:fixed;top:22px;left:50%;transform:translateX(-50%);max-width:min(560px,50vw);padding:10px 20px;background:#ffc61a;color:#17181a;border-radius:10px;font-size:19px;font-weight:600;text-align:center;opacity:0;transition:opacity .4s}
 #opozorilo{position:fixed;left:22px;top:166px;max-width:270px;padding:8px 16px;border-radius:10px;font-size:16px;font-weight:600;opacity:0;transition:opacity .3s;background:rgba(18,20,22,.72)}
-#opozorilo.trk{background:#b3261e}#opozorilo.rob{background:#ffc61a;color:#17181a}
+#opozorilo.trk{background:#b3261e}#opozorilo.hup{background:#e8702a;color:#fff}#opozorilo.hup::before{content:'TUUU! ';font-weight:800}#opozorilo.rob{background:#ffc61a;color:#17181a}
 #otr{display:inline-block;transform-origin:right center}#otr.pok{animation:pok .45s}
 @keyframes pok{35%{transform:scale(1.7);color:#ffc61a}}
 #konec{position:fixed;inset:0;display:grid;place-items:center;background:rgba(18,20,22,.45)}
@@ -42,7 +42,7 @@ body.vodi #sporocilo{top:92px}
 #urnik{top:50%;left:50%;transform:translate(-50%,-50%);padding:18px 54px 22px;text-align:center;background:rgba(18,20,22,.62)}#urnikC{font-size:112px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}#urnikT{font-size:22px;color:#ffc61a;margin-top:6px}body.urnikD #hud,body.urnikD #karta,body.urnikD #gumbi,body.urnikD #volan,body.urnikD #pedala,body.urnikD #sporocilo,body.urnikD #namig{display:none!important}
 #tocilo{pointer-events:auto;left:50%;bottom:28px;transform:translateX(-50%);padding:14px 20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;width:min(380px,60vw);touch-action:none}#tocilo .v span{display:block;font-size:14px;color:#ffc61a}#tocilo .v b{font-size:30px;font-variant-numeric:tabular-nums}#tocilo i,#tocilo button{grid-column:1/3}#tocilo i b{background:#ffc61a;width:0}
 #tocilo button{font:600 20px Bahnschrift,"Segoe UI",Arial,sans-serif;min-height:54px;border:0;border-radius:10px;background:#ffc61a;color:#17181a;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}#tocilo #toci.on{background:#5fc46c}#tocilo #preskoci{background:rgba(255,255,255,.2);color:#fff}
-#konec #zvezde{font-size:50px;line-height:1.1;letter-spacing:6px;padding:4px 0 0;background:none;max-width:none}.izb [data-c=cel]{grid-column:1/3}.izb [data-c=cel][aria-pressed=true]{background:#2f7a4c}
+#konec #zvezde{font-size:50px;line-height:1.1;letter-spacing:6px;padding:4px 0 0;background:none;max-width:none}.izb [data-c=tank][aria-pressed=true]{background:#b3452f}.izb [data-c=cel][aria-pressed=true]{background:#2f7a4c}
 body.meni #vodnik,body.meni #gorivo,body.meni #urnik,body.meni #tocilo,body.konec #vodnik{display:none!important}
 #gumbi{position:fixed;right:18px;top:18px;display:flex;gap:8px}
 #gumbi button{font:600 16px Bahnschrift,"Segoe UI",Arial,sans-serif;min-height:44px;padding:8px 15px;border:0;border-radius:10px;background:rgba(18,20,22,.62);color:#fff;cursor:pointer}#gumbi button:hover{background:rgba(18,20,22,.88)}
@@ -129,7 +129,7 @@ body.obrnjen{position:fixed;left:0;top:0;width:var(--s);height:var(--v);transfor
 <div id="gumbi"><button id="gPus" title="Puščice do cilja" hidden>Skrij puščice</button><button id="gTipke" title="Pokaži tipke">Tipke</button><button id="gZnova" title="Začni isto vožnjo od začetka">Znova</button><button id="gMeni" title="Premor in meni (Esc)">Meni</button></div>
 <div id="meni" hidden><div class="st"><h1>Šofer za en dan</h1><p id="podn">Šolski avtobus Sveta Ana</p>
 <h2>Kdo vozi?</h2><div class="izb"><button data-v="0">Jaušovec</button><button data-v="1">Tlakar</button></div>
-<h2>Katera vožnja?</h2><div class="izb"><button data-c="cel">Cel dan<small>zjutraj v šolo, tankanje, popoldne domov</small></button><button data-c="jutro">Jutranja<small>v šolo</small></button><button data-c="popoldne">Popoldanska<small>domov</small></button></div></div>
+<h2>Katera vožnja?</h2><div class="izb"><button data-c="cel">Cel dan<small>vožnji in tankanje</small></button><button data-c="jutro">Jutranja<small>v šolo</small></button><button data-c="popoldne">Popoldanska<small>domov</small></button><button data-c="tank">Samo tankanje<small>kratka vožnja</small></button></div></div>
 <div class="st"><h2>Kakšno je vreme?</h2><div class="izb vr"><button data-w="sonce">Sončno</button><button data-w="dez">Dež</button><button data-w="neurje">Neurje</button><button data-w="sneg">Sneg</button></div>
 <p id="opis"></p><div id="zv"><button id="zvokG" aria-pressed="true">Zvok je vklopljen</button><input id="glas" type="range" min="5" max="100" value="70" aria-label="Glasnost"></div><div id="start"><button id="nadaljuj">◀ Nazaj na vožnjo</button><button id="zacni">Začni vožnjo</button></div></div></div>
 <div id="nalagam"><div><h1>Šofer za en dan</h1><p id="podnN">Šolski avtobus Sveta Ana</p><p id="stanje">Pripravljam pokrajino …</p></div></div>
@@ -267,6 +267,7 @@ function naCesti(s, bok) { // s = metri od začetka, bok + levo / − desno
 const CRP = { x: -449.064, z: 331.797, rot: -1.731, h: 109.02, cesta: stranske.find(t => t[0].w === 3.8).filter(p => p.z > 280 && p.z < 375),
   p: [[18.3, -200.9], [17.3, -192], [16.7, -184.6], [18.7, -184.2], [18, -178], [17.2, -170], [16.6, -166.6], [14.3, -166.6], [13.7, -149.6], [16.6, -150], [24.4, -155.2], [35, -161.6], [35.6, -167.4], [33.6, -167.4], [29.4, -193.8], [31.4, -195], [31.4, -201.4], [25, -201.6]].map(([x, y]) => [x - 490, 150 - y]) };
 CRP.f = (a, e) => { const S = Math.sin(CRP.rot), C = Math.cos(CRP.rot); e += 9.4; return [CRP.x + a * C + e * S, CRP.z - a * S + e * C]; }; // a: vzdolž trgovine (jug +), e: od pročelja proti cesti
+CRP.podStreho = (x, z, r) => { const dx = x - CRP.x, dz = z - CRP.z, S = Math.sin(CRP.rot), C = Math.cos(CRP.rot), a = dx * C - dz * S, e = dx * S + dz * C - 9.4; return Math.abs(a - 4.6) < 4.9 + r && Math.abs(e - 5.3) < 4.6 + r; }; // nadstrešek nad točilnim mestom
 CRP.na = (x, z) => x > -478 && x < -453 && z > 298 && z < 353 && vMnogokotniku(CRP.p, x, z);
 CRP.vis = (x, z) => { let m = 1e9, h = 0; for (const p of CRP.cesta) { const d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < m) { m = d; h = p.h + p.g * ((x - p.x) * p.tx + (z - p.z) * p.tz); } } return mix(h, CRP.h, smooth(4, 9, Math.sqrt(m))); };
 { const [x, z] = CRP.f(2.7, 6.9), [u, v] = CRP.f(-7, 6.9); Object.assign(CRP, { sx: x, sz: z, smer: Math.atan2(u - x, v - z) }); }
@@ -1284,7 +1285,7 @@ function trkiPromet() {
     if (Math.abs(p.g.position.x - b.x) + Math.abs(p.g.position.z - b.z) > 26) continue; const k = prekrivanje(A, teloVoz(p)); if (!k) continue;
     const pv = teloVoz(p), rel = (A.vx - pv.vx) * k.nx + (A.vz - pv.vz) * k.nz; if (igra.stanje !== 'vozi' && !p.prosto) { p.v = 0; continue; } sprosti(p);
     const moc = sunek(A, p, k), d = k.glob * .9, q = p.m / (p.m + A.m); if (A.m < 1e6) { b.x += k.nx * d * q; b.z += k.nz * d * q; A.x += k.nx * d * q; A.z += k.nz * d * q; b.vx = A.vx; b.vz = A.vz; b.w = clamp(A.w, -2.2, 2.2); } p.x -= k.nx * d * (1 - q); p.z -= k.nz * d * (1 - q); p.miruje = 0;
-    if (moc > .5) { udarecBus(k.x, .85, k.z, k.nx, k.nz, moc * (p.m > 3000 ? 1 : .75), 'plocevina', [p.barva, '#f4f7fa', '#2a3440', '#dfe9f0', p.barva]); udarecVozila(p, k.x, k.z, -k.nx, -k.nz, moc); }
+    if (moc > 1 && !(p.zadet > 0) && !(p.trkH > 0)) { p.zadet = .7; p.trkH = 7; } if (moc > .5) { udarecBus(k.x, .85, k.z, k.nx, k.nz, moc * (p.m > 3000 ? 1 : .75), 'plocevina', [p.barva, '#f4f7fa', '#2a3440', '#dfe9f0', p.barva]); udarecVozila(p, k.x, k.z, -k.nx, -k.nz, moc); }
   }
   // verižni trki med drugimi vozili
   for (const p of promet) if (p.prosto && Math.hypot(p.vx, p.vz) > .2) for (const o of promet) { if (o === p || (o.prosto && promet.indexOf(o) < promet.indexOf(p)) || Math.abs(o.g.position.x - p.x) + Math.abs(o.g.position.z - p.z) > 24) continue; const k = prekrivanje(p, teloVoz(o)); if (!k) continue; sprosti(o); const moc = sunek(p, o, k), q = o.m / (o.m + p.m); p.x += k.nx * k.glob * q; p.z += k.nz * k.glob * q; o.x -= k.nx * k.glob * (1 - q); o.z -= k.nz * k.glob * (1 - q); if (moc > 1.2) { udarecVozila(p, k.x, k.z, k.nx, k.nz, moc); udarecVozila(o, k.x, k.z, -k.nx, -k.nz, moc); izbruh(drobci, moc * 2 | 0, k.x, p.y + .8, k.z, p.vx, p.vz, 2, [p.barva, o.barva, '#dfe9f0'], 5); zvokTrka(moc * .7, 'plocevina'); } }
@@ -1304,6 +1305,51 @@ function odrini(nx, nz, glob, odm, vrsta = 'zid', trenje = 1, barve) {
 }
 function podriDrevo(t, nx, nz) { t.dol = true; padajo.push({ t: t.o, k: .02, v: .5, nx, nz }); izbruh(drobci, 26, t.x, t.o.y + 2, t.z, b.vx, b.vz, 3, ['#6f9a3a', '#8bb04c', '#557a2c', '#6b5642'], 4); zvokTrka(5, 'les'); }
 
+// ───────────── Otroci ob cesti, ki pomahajo avtobusu ─────────────
+const mahalci = [];
+function dodajRoko(o, ge, mo) { const r = new T.Mesh(ge.roka, mo); r.position.set(-.19, .95, 0); r.rotation.z = -.18; r.castShadow = true; o.add(r); o.userData.roka = r; o.userData.mah = 0; }
+function narediMahalce(mo) { // pri hišah ob progi in ob cesti do črpalke; svoj niz naključnih števil, da ostane pokrajina enaka
+  const s0 = seme; seme = 4711; const mesta = [], prosto = (x, z, h) => !vStavbi(x, z, 1.2) && !obKrogu(x, z) && !naParkiriscu(x, z) && !CRP.na(x, z) && Math.abs(teren(x, z) - h) < 1.7 && !postaje.some(p => Math.hypot(p.x - x, p.z - z) < 32) && !mesta.some(m => Math.hypot(m[0] - x, m[1] - z) < 75) && ![-1, 0, 1].some(i => [-1, 0, 1].some(j => (trdi.get(kljuc(x + i * 10, z + j * 10)) || []).some(t => Math.hypot(t.x - x, t.z - z) < t.r + 1.3))) && obCesti(x, z, 20).d > 4.9;
+  const isci = (P, od, korakI, naj) => { let n = 0; for (let i = od; i < P.length - 4 && n < naj; i += korakI) { const p = P[i]; for (const e of i % 2 ? [1, -1] : [-1, 1]) { if (P === cesta && ((e < 0 && i > 106 && i < 215) || (e < 0 && i > 244 && i < 312) || (e > 0 && i > 178 && i < 345))) continue; const O = 6.5, x = p.x + p.tz * O * e, z = p.z - p.tx * O * e; if (!stavbe.some(q => q.w * q.d > 60 && Math.hypot(q.x - x, q.z - z) < 34) || !prosto(x, z, p.h)) continue; mesta.push([x, z, p, e]); n++; i += 30; break; } } };
+  isci(cesta, 12, 3, 17); isci(stranske.find(t => t[0].w === 3.8).filter(p => p.z < 420), 4, 1, 3);
+  for (const [x, z, p, e] of mesta) { const n = 1 + (rnd() * 2.6 | 0); for (let i = 0; i < n; i++) { const l = (i - (n - 1) / 2) * 1.05, X = x + p.tx * l + p.tz * e * (i % 2) * .5, Z = z + p.tz * l - p.tx * e * (i % 2) * .5, ge = otrokGeo(), o = new T.Mesh(ge.brez, mo); o.castShadow = true; o.scale.setScalar(.8 + rnd() * .35); o.userData = { x: X, z: Z, ox: p.tz * e, oz: -p.tx * e, baza: Math.atan2(-p.tz * e, p.tx * e), faza: rnd() * 6, ge, umik: 0 }; dodajRoko(o, ge, mo); const dz = new T.Mesh(deznikGeo(vsiDezniki.length + mahalci.length), deznikMat); dz.position.set(.09, 1.785, .035); dz.visible = false; o.add(dz); o.userData.deznik = dz; o.position.set(X, teren(X, Z), Z); o.rotation.y = o.userData.baza; scene.add(o); mahalci.push(o); } }
+  seme = s0;
+}
+function mahaj(o, dt, da, baza) { // obrne se proti avtobusu, dvigne roko in maha; ob hupi še poskakuje
+  const u = o.userData, c = da ? Math.atan2(b.x - o.position.x, b.z - o.position.z) : baza, d = Math.atan2(Math.sin(c - o.rotation.y), Math.cos(c - o.rotation.y)); u.mah += clamp((da ? 1 : 0) - u.mah, -2.4 * dt, 3.4 * dt); if (Math.abs(d) > .01) o.rotation.y += clamp(d, -3.4 * dt, 3.4 * dt);
+  const k = smooth(0, 1, u.mah), t = uCas.value * (hupam() ? 15 : 10) + u.faza; u.roka.rotation.z = mix(-.18, -2.62 + Math.sin(t) * .42, k); return k * Math.max(0, Math.sin(t * .5)) * (hupam() ? .16 : .035);
+}
+function voziMahalce(dt) {
+  const v = vr(), vozi = igra.stanje === 'vozi', S = Math.sin(b.smer), C = Math.cos(b.smer);
+  for (const o of mahalci) { const u = o.userData, dx = u.x - b.x, dz = u.z - b.z, d = Math.hypot(dx, dz); if (d > 230 || igra.vreme === 'neurje' || igra.stanje === 'meni') { o.visible = false; continue; }
+    const lx = o.position.x - b.x, lz = o.position.z - b.z, bo = Math.abs(lx * C - lz * S), vz = Math.abs(lx * S + lz * C); u.umik += clamp((bo < 3.3 && vz < 9 && Math.hypot(b.vx, b.vz) > .3 ? 3 : 0) - u.umik, -1 * dt, 5 * dt); // če avtobus zapelje s ceste, stopijo stran
+    o.visible = !(bo < 1.9 && vz < 5.4); const ge = v.dez ? u.ge.zDeznikom : u.ge.brez; if (o.geometry !== ge) o.geometry = ge; u.deznik.visible = v.dez > 0; if (!o.visible) continue;
+    const x = u.x + u.ox * u.umik, z = u.z + u.oz * u.umik, dv = mahaj(o, dt, d < 46 && igra.stanje !== 'ura', u.baza); o.position.set(x, teren(x, z) + dv, z); o.rotation.z = Math.sin(uCas.value * 1.7 + u.faza) * .03; }
+  // otroci na postajah pomahajo, ko avtobus prihaja ali jih popoldne pusti doma
+  for (const p of postaje) for (const o of p.otroci) { const u = o.userData; if (!o.visible) { u.mah = 0; continue; } const zunaj = u.vstop === undefined && !(u.stop < 1), da = vozi && zunaj && Math.hypot(o.position.x - b.x, o.position.z - b.z) < 48 && Math.hypot(b.vx, b.vz) > .8; if (vozi || u.mah > 0) { if (vozi) mahaj(o, dt, da, p.smer + Math.PI / 2); else { u.mah = Math.max(0, u.mah - dt * 3); u.roka.rotation.z = mix(-.18, -2.62, smooth(0, 1, u.mah)); } } }
+}
+
+// ───────────── Druga vozila zatrobijo, če voziš grdo ─────────────
+let hupT = 0, hupN = 0, zaBusom = 0;
+function hupaVozila(p, dolgo) { // dva tona glede na velikost vozila, tišje z razdaljo in s strani, kjer je vozilo
+  if (!zvok) return; const A = zvok.A, t = A.currentTime + .01, dx = p.g.position.x - b.x, dz = p.g.position.z - b.z, d = Math.hypot(dx, dz), F = p.m > 3000 ? 215 : p.m > 1700 ? 340 : 400 + (promet.indexOf(p) % 4) * 28, g = A.createGain(), f = A.createBiquadFilter(), s = A.createStereoPanner ? A.createStereoPanner() : null, moc = .34 / (1 + (d / 16) ** 2) + .05;
+  f.type = 'lowpass'; f.frequency.value = clamp(3200 - d * 38, 900, 3200); g.gain.value = 0; f.connect(g); if (s) { s.pan.value = clamp(-(dx * Math.cos(kam.kot) - dz * Math.sin(kam.kot)) / Math.max(8, d), -.85, .85); g.connect(s); s.connect(zvok.izhod); } else g.connect(zvok.izhod);
+  const V = dolgo ? [[0, .16], [.27, .95]] : [[0, .15], [.25, .22]]; for (const [z, l] of V) { g.gain.setTargetAtTime(moc, t + z, .012); g.gain.setTargetAtTime(0, t + z + l, .025); } const kon = t + V[1][0] + V[1][1] + .25;
+  for (const [k, w, m] of [[1, 'sawtooth', .5], [1.26, 'sawtooth', .42], [2, 'triangle', .16]]) { const o = A.createOscillator(), a = A.createGain(); o.type = w; o.frequency.value = F * k; a.gain.value = m; o.connect(a); a.connect(f); o.start(t); o.stop(kon); }
+}
+function zatrobi(p, razlog, dolgo) { if (hupT > 0 || p.hupal > 0) return; hupT = 1.1; p.hupal = 5 + rnd2() * 3; hupN++; hupaVozila(p, dolgo); if (razlog) opozori(razlog, 'hup', 3); }
+const rnd2 = () => Math.random();
+function grdaVoznja(dt) {
+  hupT -= dt; const v = Math.abs(b.v), q = obProgi(b.x, b.z); for (const p of promet) { if (p.hupal > 0) p.hupal -= dt; if (p.trkH > 0) p.trkH -= dt; if (p.zadet > 0 && (p.zadet -= dt) <= 0) { p.hupal = hupT = 0; zatrobi(p, 'Pazi na druga vozila!', true); } } if (igra.stanje !== 'vozi' || !q) { zaBusom = 0; return; }
+  const c = cesta[q.i], sm = Math.sign(Math.sin(b.smer) * c.tx + Math.cos(b.smer) * c.tz) || 1, prec = Math.abs(Math.sin(b.smer) * c.tx + Math.cos(b.smer) * c.tz) < .6, bok = q.bok * sm; let caka = null; // bok < 0: pravilna, desna stran
+  for (const p of promet) { if (p.prosto || p.vrni > 0) continue; let d = mdl(p.s - q.s, DOLZ); if (d > DOLZ / 2) d -= DOLZ; d *= sm; const raz = Math.abs(d) - p.dol - 4.1; if (raz > 45) continue;
+    if (p.smer !== sm) { if (d > 0 && !ozki.some(([z0, z1]) => q.s > z0 - 24 && q.s < z1 + 24) && bok > -.45 && Math.abs(q.bok) < 5 && v + p.v > 4 && raz < 8 + (v + p.v) * 1.6) zatrobi(p, 'Vozi po desni strani!', true); }
+    else if (d > 0) { if (Math.abs(q.bok - p.bok) < 1.8 && v > 8 && raz < v * .32) zatrobi(p, 'Preblizu si! Drži varnostno razdaljo', false); }
+    else if (raz < 14) { if (p.poj < -5.2 && p.v > 2.5 && Math.abs(q.bok) < 4.6) zatrobi(p, 'Ne zapiraj poti drugim!', true); else if (p.v < .4 && v < .6 && Math.abs(q.bok) < 4.6 && !(igra.cilj && Math.abs(igra.razd) < 26)) caka = p; }
+    if (prec && raz < 14 && p.v < .5 && v < .6 && Math.abs(q.bok) < 4.6) caka = p; }
+  zaBusom = caka ? zaBusom + dt : 0; if (zaBusom > 5) { zaBusom = -3; zatrobi(caka, 'Vozila za teboj čakajo, zapelji naprej!', false); }
+}
+
 // ───────────── Postajališča in otroci ─────────────
 let kazalec;
 function otrokGeo() {
@@ -1313,7 +1359,7 @@ function otrokGeo() {
   if (rnd() < .5) d.push(kr(.075, .17, 1.2, -.07, las, 1.5), kr(.075, -.17, 1.2, -.07, las, 1.5));
   // druga oblika: desna roka drži ročaj dežnika
   const rok = [{ g: new T.CapsuleGeometry(.052, .17, 3, 9), m: M(.225, .84, .04, -.35, 0, .12), c: maj }, { g: new T.CapsuleGeometry(.048, .14, 3, 9), m: M(.2, .8, .17, 1.15, 0, .15), c: maj }, kr(.055, .17, .86, .27, K)];
-  return { brez: zlozi(d), zDeznikom: zlozi([...d.filter((_, i) => i !== 5 && i !== 7), ...rok, { g: new T.CylinderGeometry(.012, .012, 1.06, 6), m: M(.13, 1.27, .16, -.24, 0, .08), c: '#3b3f44' }, { g: new T.TorusGeometry(.04, .014, 6, 10, 3.2), m: M(.17, .75, .28, 0, Math.PI / 2, Math.PI), c: '#5a3a22' }]) };
+  return { roka: zlozi([v(.05, .28, 0, -.17, 0, maj), kr(.058, 0, -.4, 0, K)]), brez: zlozi(d.filter((_, i) => i !== 6 && i !== 8)), zDeznikom: zlozi([...d.filter((_, i) => i < 5 || i > 8), ...rok, { g: new T.CylinderGeometry(.012, .012, 1.06, 6), m: M(.13, 1.27, .16, -.24, 0, .08), c: '#3b3f44' }, { g: new T.TorusGeometry(.04, .014, 6, 10, 3.2), m: M(.17, .75, .28, 0, Math.PI / 2, Math.PI), c: '#5a3a22' }]) };
 }
 // streha dežnika: osem krp v dveh barvah, izhodišče na vrhu palice
 const BARVE_DEZ = [['#d8342b', '#f7f4ec'], ['#1f6fb8', '#8fc7ef'], ['#f2b21c', '#e07a1a'], ['#2f9157', '#c9e27a'], ['#8a4fa8', '#efa6cf'], ['#e0457b', '#ffd34d']];
@@ -1897,8 +1943,9 @@ function narediPostaje() {
   }
   for (const p of postaje) {
     const m = new T.Mesh(uta, mo); m.position.set(p.ux, teren(p.ux, p.uz) + .12, p.uz); m.rotation.y = p.smer + Math.PI / 2; m.castShadow = m.receiveShadow = true; scene.add(m); vMrezo(trdi, p.ux, p.uz, { x: p.ux, z: p.uz, r: 1.5 });
-    for (let i = 0; i < p.n; i++) { const q = naCesti(p.s + (i - (p.n - 1) / 2) * 1.05, -5.75 - (i % 2) * .5), ge = otrokGeo(), o = new T.Mesh(ge.brez, mo); o.castShadow = true; o.scale.setScalar(.95 + rnd() * .2); o.userData = { x: q.x, z: q.z, faza: rnd() * 6, ge, odprt: 1 }; { const st = vsiDezniki.length, dz = new T.Mesh(deznikGeo(st), deznikMat ||= new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })); dz.position.set(.09, 1.785, .035); dz.castShadow = true; dz.visible = false; o.add(dz); o.userData.deznik = dz; vsiDezniki.push(dz); } scene.add(o); p.otroci.push(o); }
+    for (let i = 0; i < p.n; i++) { const q = naCesti(p.s + (i - (p.n - 1) / 2) * 1.05, -5.75 - (i % 2) * .5), ge = otrokGeo(), o = new T.Mesh(ge.brez, mo); o.castShadow = true; o.scale.setScalar(.95 + rnd() * .2); o.userData = { x: q.x, z: q.z, faza: rnd() * 6, ge, odprt: 1 }; dodajRoko(o, ge, mo); { const st = vsiDezniki.length, dz = new T.Mesh(deznikGeo(st), deznikMat ||= new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })); dz.position.set(.09, 1.785, .035); dz.castShadow = true; dz.visible = false; o.add(dz); o.userData.deznik = dz; vsiDezniki.push(dz); } scene.add(o); p.otroci.push(o); }
   }
+  narediMahalce(mo);
   kazalec = new T.Mesh(new T.ConeGeometry(.9, 1.7, 4).rotateX(Math.PI), new T.MeshLambertMaterial({ color: '#ffc61a', emissive: '#c98a00', emissiveIntensity: .6 })); scene.add(kazalec);
 }
 
@@ -1976,7 +2023,7 @@ function ponastavi() { document.body.classList.remove('konec'); // vse na začet
 const uraOb = z => { const [h, m] = NASTAVITVE.zacetekPouka, t = Math.floor((h * 3600 + m * 60 + z) / 60); return `${Math.floor(t / 60)}.${String(t % 60).padStart(2, '0')}`; }; // z = sekund po začetku pouka
 // Meni med vožnjo je premor: vožnja počaka, izbire v meniju veljajo šele za novo vožnjo
 let premor = null;
-const spremembe = () => !premor ? [] : [igra.voznik !== premor.voznik && document.querySelector(`[data-v="${premor.voznik}"]`).textContent, igra.dan !== premor.dan && ({ cel: 'Cel dan', jutro: 'Jutranja', popoldne: 'Popoldanska' })[premor.dan], igra.vreme !== premor.vreme && VREME[premor.vreme].ime].filter(Boolean);
+const spremembe = () => !premor ? [] : [igra.voznik !== premor.voznik && document.querySelector(`[data-v="${premor.voznik}"]`).textContent, igra.dan !== premor.dan && ({ cel: 'Cel dan', jutro: 'Jutranja', popoldne: 'Popoldanska', tank: 'Samo tankanje' })[premor.dan], igra.vreme !== premor.vreme && VREME[premor.vreme].ime].filter(Boolean);
 function osveziPremor() { // spremenjena izbira velja le za novo vožnjo; prvotna izbira spet odklene »Nazaj na vožnjo«
   const p = spremembe(), da = p.length > 0, n = el('nadaljuj'), z = el('zacni'), f = document.activeElement; if (da && f === n) z.focus(); n.disabled = da; if (!da && f === z) n.focus(); document.body.classList.toggle('spremenjeno', da);
   el('opis').textContent = da ? `Spremembe veljajo samo za novo vožnjo. Za nadaljevanje spet izberi: ${p.join(', ')}.` : 'Vožnja te čaka.';
@@ -1987,7 +2034,7 @@ function nadaljuj() { if (!premor || spremembe().length) return; igra.jutro = pr
 const vMeni = () => { if (spremembe().length) { Object.assign(igra, premor); izberi(); } else if (premor) nadaljuj(); else if (igra.stanje === 'konec') pokaziMeni(); else if (igra.stanje !== 'meni') ustavi(); };
 const poIzbiri = () => { if (!premor) { ponastavi(); igra.stanje = 'meni'; } izberi(); };
 function pokaziMeni() { konecPremora(); igra.stanje = 'meni'; for (const k in tipke) tipke[k] = false; ponastavi(); izberi(); el('opozorilo').style.opacity = 0; document.body.classList.add('meni'); el('meni').hidden = false; el('sporocilo').style.opacity = 0; sporT = 0; el('zacni').focus(); }
-function izberi() { for (const e of document.querySelectorAll('[data-v]')) e.setAttribute('aria-pressed', +e.dataset.v === igra.voznik); for (const e of document.querySelectorAll('[data-c]')) e.setAttribute('aria-pressed', e.dataset.c === igra.dan); el('opis').textContent = igra.dan === 'cel' ? `Zjutraj otroke pripelji v šolo do ${uraOb(0)}, nato natankaj in jih ob ${uraDomov} odpelji domov.` : igra.jutro ? `Poberi otroke in jih pripelji v šolo. Pouk se začne ob ${uraOb(0)}, do takrat imaš ${casBesedno(casDoPouka())}.` : 'Pred šolo vstopijo vsi otroci. Razvozi jih domov, brez naglice.'; if (vr().opis) el('opis').textContent += ' ' + vr().opis; for (const e of document.querySelectorAll('[data-w]')) e.setAttribute('aria-pressed', e.dataset.w === igra.vreme); if (premor) osveziPremor(); }
+function izberi() { for (const e of document.querySelectorAll('[data-v]')) e.setAttribute('aria-pressed', +e.dataset.v === igra.voznik); for (const e of document.querySelectorAll('[data-c]')) e.setAttribute('aria-pressed', e.dataset.c === igra.dan); el('opis').textContent = igra.dan === 'cel' ? `Zjutraj otroke pripelji v šolo do ${uraOb(0)}, nato natankaj in jih ob ${uraDomov} odpelji domov.` : igra.dan === 'tank' ? `Kratka vožnja: od šole do bencinske črpalke, natankaj in se vrni pred šolo. Imaš ${casBesedno(casTanka())}.` : igra.jutro ? `Poberi otroke in jih pripelji v šolo. Pouk se začne ob ${uraOb(0)}, do takrat imaš ${casBesedno(casDoPouka())}.` : 'Pred šolo vstopijo vsi otroci. Razvozi jih domov, brez naglice.'; if (vr().opis) el('opis').textContent += ' ' + vr().opis; for (const e of document.querySelectorAll('[data-w]')) e.setAttribute('aria-pressed', e.dataset.w === igra.vreme); if (premor) osveziPremor(); }
 // otrok pride do vrat, stopi po stopnici v avtobus in šele takrat se števec poveča
 function stopnica(o, k) { const v = vrataTocka(mix(1.45, .45, k)); o.position.set(v.x, mix(tla(v.x, v.z).h, b.y + .62, Math.min(1, k * 1.5)), v.z); o.rotation.set(0, b.smer + Math.PI / 2, Math.sin(k * 9) * .06); }
 function vkrcaj(o, dt, sk) { const u = o.userData; if (u.vstop === undefined) { const v = vrataTocka(1.45); if (hodi(o, v.x, v.z, dt)) u.vstop = 0; return; } u.vstop += dt * 2.4; stopnica(o, Math.min(1, u.vstop)); if (u.vstop >= 1) { u.vstop = undefined; o.visible = false; igra.pobrani++; stevec(sk); } }
@@ -2001,6 +2048,7 @@ function novaIgra() {
   konecPremora();
   ponastavi(); igra.tipkeR = false; namigZa(5); if (glasno) preklopiZvok(true, true); el('opozorilo').style.opacity = 0; document.body.classList.remove('meni'); el('meni').hidden = true; document.activeElement?.blur(); igra.stanje = 'vozi'; kam.spredaj = false; kam.bok = 0; osveziKamero(0, true);
   postaviPredSolo(); osveziKamero(0, true);
+  if (igra.dan === 'tank') { vsiOtroci().forEach(o => o.visible = false); zacniTankanje(); return; }
   if (igra.jutro) sporoci(`Dobro jutro! Poberi otroke, pouk se začne ob ${uraOb(0)}`, 6); else { igra.stanje = 'odpiram'; igra.p = SOLA; sporoci('Pouk je končan! Otroci vstopajo – počakaj, da so vsi varno na avtobusu', 60); }
 }
 function koncaj() { document.body.classList.add('konec');
@@ -2093,8 +2141,8 @@ function potekDneva(dt) {
       if (naCrpalki() && stoji) { g.stanje = 'tank'; g.tk = 0; g.t = 0; b.vx = b.vz = b.v = b.w = 0; g.napaka = 0; sofer.userData.majica.color.set(g.voznik ? '#d8a62a' : '#2f74b8'); sporoci('Voznik gre natankat …', 60); }
       else { const na = CRP.na(b.x, b.z), y = 150 - b.z, n = na && y > -168 && Math.cos(b.smer) > .2 ? 'izvoz' : naCrpalki() ? 'cona' : na && stoji && y < -172 && Math.hypot(b.x - CRP.sx, b.z - CRP.sz) < 11 ? 'blizu' : Math.hypot(b.x - CRP.sx, b.z - CRP.sz) > 26 ? null : g.namig; if (n !== g.namig) { g.namig = n; if (n) sporoci({ izvoz: 'Tukaj je samo izvoz! Uvoz je na drugi strani zidu', cona: 'Ustavi tukaj, da natankaš', blizu: 'Zapelji na rumeno polje ob črpalki, z desno stranjo k točilnemu mestu' }[n], 4.5); } if (naMestu(SOLA) && stoji && g.odhod < casTanka() - 20 && !g.opomin) { g.opomin = 1; sporoci('Najprej natankaj, gorivo je skoraj prazno!', 4); } }
       if (CRP.na(b.x, b.z) && v > 6.5 && zapT <= 0) { zapT = 5; opozori('Na dvorišču črpalke vozi počasi!', 'rob', 2.6); }
-    } else if (naMestu(SOLA) && stoji) { popoldneDomov(); return; }
-    else { const n = naMestu(SOLA) ? 'cona' : g.razd > 30 ? null : g.namig; if (n !== g.namig) { g.namig = n; if (n) sporoci('Ustavi tukaj, da otroci vstopijo', 4); } }
+    } else if (naMestu(SOLA) && stoji) { if (g.dan === 'tank') { g.rez.nazaj = -g.odhod; koncaj(); } else popoldneDomov(); return; }
+    else { const n = naMestu(SOLA) ? 'cona' : g.razd > 30 ? null : g.namig; if (n !== g.namig) { g.namig = n; if (n) sporoci(g.dan === 'tank' ? 'Ustavi tukaj, prispel si na cilj' : 'Ustavi tukaj, da otroci vstopijo', 4); } }
   } else if (g.stanje === 'tank') tankaj(dt);
   // vrata, voznikova pot in puščice
   vrataAvta.forEach((q, i) => { const u = q.userData, e = i ? -1 : 1, a = smooth(0, 1, g.vrata) * 1.45; q.position.set(u.x - Math.sin(a) * u.k / 2, 0, u.tecaj + e * Math.cos(a) * u.k / 2); q.rotation.y = -e * a; });
@@ -2124,7 +2172,9 @@ function zemljevidDneva(g) {
   el('kam').textContent = igra.stanje === 'tank' ? 'Tankanje' : igra.stanje !== 'vozi' ? 'Pouk' : (igra.faza === 'crpalka' ? naCrpalki() : naMestu(SOLA)) ? 'Ustavi tukaj' : `${igra.faza === 'crpalka' ? 'Do črpalke' : 'Do šole'}: ${Math.round(igra.razd / 10) * 10} m`; el('otr').textContent = `0 / ${VSEH}`;
 }
 function konecDneva(z) { // cel dan: po jutranji vožnji nadaljevanje, na koncu skupna ocena
-  const g = igra, da = g.dan === 'cel'; el('znova').textContent = da && g.jutro ? 'Nadaljuj dan ▶' : 'Še enkrat'; el('zvezde').hidden = !(da && !g.jutro); if (!da) return;
+  const g = igra, da = g.dan === 'cel'; el('znova').textContent = da && g.jutro ? 'Nadaljuj dan ▶' : 'Še enkrat'; el('zvezde').hidden = !(da && !g.jutro || g.dan === 'tank');
+  if (g.dan === 'tank') { const t = g.rez.nazaj, oc = [g.litri >= 60, t <= 0, !stTrkov], n = oc.filter(Boolean).length; el('naslovK').textContent = n === 3 ? 'Mojstrsko natankano!' : 'Rezervoar je poln!'; el('zvezde').textContent = '★'.repeat(n) + '☆'.repeat(3 - n); el('izid').textContent = (t <= 0 ? `Pred šolo ste ${casBesedno(-t)} pred odhodom.` : `Zamudili ste ${casBesedno(t)}.`) + ' ' + (stTrkov ? `Trki: ${stTrkov}.` : 'Brez trka, bravo!'); pocistiDan(); return; }
+  if (!da) return;
   if (g.jutro) { g.rez = { jutro: z, trki: stTrkov }; el('izid').textContent += ` Do odhoda domov ob ${uraDomov} moraš še natankat.`; return; }
   const r = g.rez, tr = (r.trki || 0) + stTrkov, oc = [r.jutro <= 0, r.nazaj <= 0, tr === 0], n = oc.filter(Boolean).length; el('naslovK').textContent = n === 3 ? 'Danes si bil pravi šofer!' : n === 2 ? 'Zelo dober dan za volanom!' : 'Dan je končan, vsi so doma!'; el('zvezde').textContent = '★'.repeat(n) + '☆'.repeat(3 - n);
   el('izid').textContent = [oc[0] ? 'Zjutraj ste bili točni.' : `Zjutraj ste zamudili ${casBesedno(r.jutro)}.`, oc[1] ? 'Natankali ste pravočasno.' : `Po tankanju ste zamudili ${casBesedno(r.nazaj)}.`, `${VSEH} otrok je varno doma.`, tr ? `Trki v celem dnevu: ${tr}.` : 'Ves dan brez trka, bravo!'].join(' ');
@@ -2232,7 +2282,7 @@ function narediPromet(env) {
 let hitF, hitN;
 const mdl = (a, n) => ((a % n) + n) % n;
 function naPasu(s, bok) { const u = mdl(s, DOLZ) / KOR, i = Math.floor(u) % NS, f = u - Math.floor(u), a = cesta[i], c = cesta[(i + 1) % NS], tx = mix(a.tx, c.tx, f), tz = mix(a.tz, c.tz, f); return { x: mix(a.x, c.x, f) + tz * bok, z: mix(a.z, c.z, f) - tx * bok, h: mix(a.h, c.h, f) }; }
-function postaviPromet() { const n = { 1: 0, [-1]: 0 }, st = { 1: 4, [-1]: 6 }; for (const p of promet) { const k = n[p.smer]++; p.s = p.smer > 0 ? 95 + k * (DOLZ - 260) / st[1] : 150 + k * (DOLZ - 260) / st[-1]; p.v = 8; p.stoj = 0; p.prosto = false; p.vrni = 0; p.poskodba = 0; popravi(p.pl); postaviVozilo(p, 0); } }
+function postaviPromet() { const n = { 1: 0, [-1]: 0 }, st = { 1: 4, [-1]: 6 }; for (const p of promet) { const k = n[p.smer]++; p.s = p.smer > 0 ? 95 + k * (DOLZ - 260) / st[1] : 150 + k * (DOLZ - 260) / st[-1]; p.v = 8; p.stoj = 0; p.hupal = p.zadet = p.trkH = 0; p.prosto = false; p.vrni = 0; p.poskodba = 0; popravi(p.pl); postaviVozilo(p, 0); } }
 function legaProstega(p, dt) { // zadeto vozilo sledi terenu, nato utripa in se čez čas vrne na svoj pas
   const s = Math.sin(p.kot), c = Math.cos(p.kot), h = (u, v) => tla(p.x + s * u + c * v, p.z + c * u - s * v).h, f = h(p.zp, 0), e = h(p.zz, 0), l = h(0, p.W / 2), d = h(0, -p.W / 2), k = 1 - Math.exp(-14 * dt); p.y = mix(p.y, e + (f - e) * (-p.zz / (p.zp - p.zz)), k); p.rx = mix(p.rx, -Math.atan2(f - e, p.zp - p.zz), k); p.rz = mix(p.rz, Math.atan2(l - d, p.W) + clamp((p.vx * c - p.vz * s) * .02, -.12, .12), k);
   p.g.position.set(p.x, p.y, p.z); p.g.rotation.set(p.rx, p.kot, p.rz, 'YXZ'); for (const q of p.kol) q.q.rotation.x += p.v / p.r * dt * .3; p.sm.emissiveIntensity = uCas.value % .8 < .4 ? 3 : .1; p.rd.emissiveIntensity = 2.2;
@@ -2258,7 +2308,7 @@ function voziPromet(dt) {
     for (const k of kr) if (k && (stoji || Math.abs(k.bok - p.bok) < 1.45 + p.W / 2)) { const d = mdl((k.s - p.s) * p.smer, DOLZ); if (d < 90) vz(d - 1.4 - p.dol - (stoji ? 5 : 0), Math.max(0, ti)); }
     const sb = b.zadnji * KOR; if (p.smer < 0) for (const [z0, z1] of ozki) if (sb > z0 - 75 && sb < z1 + 26 && p.s - p.dol > z1 + 14) { const d = p.s - p.dol - z1 - 30; if (d < 80) vz(Math.max(.4, d), 0); }
     const i = Math.floor(mdl(p.s, DOLZ) / KOR) % NS, v0 = Math.min(p.vmax * (p.umik > 0 ? 1.35 : 1), (p.smer > 0 ? hitF : hitN)[i]) * vr().promet, dv = p.v - vp, zel = 3 + Math.max(0, p.v * 1.3 + p.v * dv / (2 * Math.sqrt(1.6 * 2.6)));
-    let a = 1.6 * (1 - (p.v / v0) ** 4 - (raz < 200 ? (zel / Math.max(.3, raz)) ** 2 : 0)); a = clamp(a, -7, 1.6); if (p.stoj > 0) { p.stoj -= dt; a = -9; } const pv = p.v; p.v = Math.max(0, p.v + a * dt); if (p.v < .04 && a < .1) p.v = 0;
+    let a = 1.6 * (1 - (p.v / v0) ** 4 - (raz < 200 ? (zel / Math.max(.3, raz)) ** 2 : 0)); a = clamp(a, -7, 1.6); p.poj = a; if (p.stoj > 0) { p.stoj -= dt; a = -9; } const pv = p.v; p.v = Math.max(0, p.v + a * dt); if (p.v < .04 && a < .1) p.v = 0;
     p.s = mdl(p.s + p.smer * p.v * dt, DOLZ); if (p.umik > 0) p.umik -= dt; p.zav = mix(p.zav || 0, a < -.6 || p.v < .1 ? 1 : 0, Math.min(1, dt * 10)); p.rd.emissiveIntensity = .25 + p.zav * 2.2; postaviVozilo(p, dt);
   }
 }
@@ -2336,6 +2386,7 @@ function osveziKamero(dt, takoj) {
   let st = 1; for (let f = .5; f <= 1.001; f += .05) if (vStavbi(b.x - s * kam.raz * f, b.z - c * kam.raz * f, .3)) { st = Math.max(.48, f - .05); break; } // ob stavbah se kamera približa, da ne gre skozi steno
   kam.stisk += (st - kam.stisk) * k(st < kam.stisk ? 5 : 1.4);
   const raz = kam.raz * kam.stisk, x = b.x - s * raz, z = b.z - c * raz; let y = kam.y + mix(N.kameraVisina, 3.1, o) - kam.nagib * sm * raz * mix(.75, 1, o); y = Math.max(y, tla(x, z).h + 2);
+  { let pod = 0; if (Math.abs(b.x - CRP.x) + Math.abs(b.z - CRP.z) < 60) for (let f = 0; f <= 1.25 && !pod; f += .08) if (CRP.podStreho(b.x - s * raz * f, b.z - c * raz * f, 1.6)) pod = 1; kam.streha = takoj ? pod : (kam.streha || 0) + (pod - (kam.streha || 0)) * k(pod ? 6 : 2.2); if (kam.streha > .003) y = Math.min(y, mix(y, CRP.h + 3.35, kam.streha)); if (CRP.podStreho(x, z, .5)) y = Math.min(y, CRP.h + 3.6); } // pod nadstreškom črpalke se kamera spusti, da streha ne zakrije avtobusa
   camera.position.set(x, y, z); const g = mix(7, 1.5, o); camera.lookAt(b.x + s * g, kam.y + mix(2.1, 1.7, o) + kam.nagib * sm * g, b.z + c * g); if (Math.abs(camera.fov - kam.fov) > .02) { camera.fov = kam.fov; camera.updateProjectionMatrix(); }
   kam.tank = (kam.tank || 0) + ((igra.stanje === 'tank' ? 1 : 0) - (kam.tank || 0)) * k(2.2); if (kam.tank > .004) { const e = kam.tank, [X, Z] = CRP.f(-9.6, 4.4), [U, V] = CRP.f(4, 3.7), t = [b.x + s * g, kam.y + 2.1, b.z + c * g]; camera.position.lerp(new V3(X, CRP.h + 3.1, Z), e); camera.lookAt(mix(t[0], U, e), mix(t[1], CRP.h + 1.45, e), mix(t[2], V, e)); } // pogled na voznika ob črpalki
 }
@@ -2353,7 +2404,7 @@ function zgradi() {
   narediTeren(); narediCesto(); narediStavbe(); narediRastlinje(); narediOkolico(); narediGlavno(); narediPesce(); narediTankanje(); narediTravo(); avto = narediAvtobus(env); narediPromet(env); parkiraniAvti(env); narediUcinke();
   for (const k of [1, -1]) { const l = new T.SpotLight('#fff0cf', 0, 90, .5, 1, 1.35); l.position.set(k * .85, 1.25, 4.6); l.target.position.set(k * 1.3, -.4, 19); avto.g.add(l, l.target); reflektorja.push(l); }
   if (DOTIK) { trava.geometry.instanceCount = NASTAVITVE.trava / 2; rezi = 2; } pripraviDotik(); pripraviVreme(); pripraviZemljevid(); pokaziMeni(); osveziAvto(0); el('znova').onclick = () => igra.dan === 'cel' && igra.jutro && igra.stanje === 'konec' ? zavrtiUro() : novaIgra(); el('menjaj').onclick = pokaziMeni; el('zacni').onclick = novaIgra; for (const [id, f] of [['gTipke', () => { if (igra.tipkeT > 0) { igra.tipkeT = 0; igra.tipkeR = false; el('namig').style.opacity = 0; } else { igra.tipkeR = true; namigZa(8); } }], ['gZnova', novaIgra], ['gMeni', vMeni], ['nadaljuj', nadaljuj]]) el(id).onclick = e => { e.currentTarget.blur(); f(); }; el('gPus').onclick = e => { trebaPuscice = !trebaPuscice; e.currentTarget.textContent = trebaPuscice ? 'Skrij puščice' : 'Pokaži puščice'; e.currentTarget.blur(); }; el('preskoci').onclick = e => { e.currentTarget.blur(); preskociPlacilo(); }; { const t = el('toci'); t.addEventListener('pointerdown', e => { e.preventDefault(); tocim = true; }); for (const v of ['pointerup', 'pointercancel', 'blur']) addEventListener(v, () => tocim = false); } el('zvokG').onclick = () => preklopiZvok(!glasno); el('glas').oninput = e => { glasnost = e.target.value / 100; if (!glasno) preklopiZvok(true); };
-  for (const e of document.querySelectorAll('[data-v]')) e.onclick = () => { igra.voznik = +e.dataset.v; poIzbiri(); }; for (const e of document.querySelectorAll('[data-c]')) e.onclick = () => { igra.dan = e.dataset.c; igra.jutro = igra.dan !== 'popoldne'; poIzbiri(); }; for (const e of document.querySelectorAll('[data-w]')) e.onclick = () => { igra.vreme = e.dataset.w; poIzbiri(); }; izberi(); velikost(); addEventListener('resize', velikost);
+  for (const e of document.querySelectorAll('[data-v]')) e.onclick = () => { igra.voznik = +e.dataset.v; poIzbiri(); }; for (const e of document.querySelectorAll('[data-c]')) e.onclick = () => { igra.dan = e.dataset.c; igra.jutro = igra.dan === 'cel' || igra.dan === 'jutro'; poIzbiri(); }; for (const e of document.querySelectorAll('[data-w]')) e.onclick = () => { igra.vreme = e.dataset.w; poIzbiri(); }; izberi(); velikost(); addEventListener('resize', velikost);
 }
 let rezi = 0, gostota = Math.min(devicePixelRatio || 1, DOTIK ? 1.4 : 1.75);
 function velikost() { const [s, v] = zaslon(); renderer.setPixelRatio(gostota); renderer.setSize(s, v); camera.aspect = s / v; camera.updateProjectionMatrix(); }
@@ -2383,7 +2434,7 @@ function vnosi() {
   const p = (...k) => k.some(q => tipke[q]); vnos.plin = (p('ArrowUp', 'KeyW') ? 1 : 0) - (p('ArrowDown', 'KeyS') ? 1 : 0); vnos.zavij = (p('ArrowLeft', 'KeyA') ? 1 : 0) - (p('ArrowRight', 'KeyD') ? 1 : 0); vnos.rocna = p('Space'); if (rocici.rP) vnos.plin = rocici.rP; if (rocici.rZ) vnos.zavij = -rocici.rZ;
   if (stojiZaradiOtrok()) { vnos.plin = vnos.zavij = 0; vnos.rocna = true; } // dokler otroci niso varno gor, avtobus ne spelje
 }
-addEventListener('keydown', e => { if (/^(Arrow|Space)/.test(e.code) && e.target.type !== 'range' && !(e.code === 'Space' && e.target.tagName === 'BUTTON')) e.preventDefault(); tipke[e.code] = true; if (e.target.type === 'range') return; if (e.code === 'KeyH' && !e.repeat && avto && !premor && igra.stanje !== 'meni' && !glasno) opozori(DOTIK ? 'Zvok je izklopljen – vklopiš ga v meniju' : 'Zvok je izklopljen – tipka M', 'info'); if (e.code === 'KeyC' && !e.repeat) obrniPogled(); if (e.code === 'KeyM' && !e.repeat && avto) preklopiZvok(!glasno); if (/^(Arrow|Space)/.test(e.code) && (igra.stanje === 'meni' || premor) && e.code !== 'Space') { if (/Up|Down/.test(e.code)) { const D = ['cel', 'jutro', 'popoldne']; igra.dan = D[(D.indexOf(igra.dan) + (e.code === 'ArrowUp' ? 2 : 1)) % 3]; igra.jutro = igra.dan !== 'popoldne'; } else igra.voznik = 1 - igra.voznik; poIzbiri(); } if (e.code === 'KeyR' && !e.repeat && avto && !premor && !stojiZaradiOtrok()) { igra.faza ? naPotDneva() : postavi(b.zadnji); for (const p of promet) if (Math.hypot(p.g.position.x - b.x, p.g.position.z - b.z) < 16) { p.s -= p.smer * 32; p.v = 0; } osveziKamero(0, true); } if (e.code === 'Escape' && !e.repeat && avto) vMeni(); });
+addEventListener('keydown', e => { if (/^(Arrow|Space)/.test(e.code) && e.target.type !== 'range' && !(e.code === 'Space' && e.target.tagName === 'BUTTON')) e.preventDefault(); tipke[e.code] = true; if (e.target.type === 'range') return; if (e.code === 'KeyH' && !e.repeat && avto && !premor && igra.stanje !== 'meni' && !glasno) opozori(DOTIK ? 'Zvok je izklopljen – vklopiš ga v meniju' : 'Zvok je izklopljen – tipka M', 'info'); if (e.code === 'KeyC' && !e.repeat) obrniPogled(); if (e.code === 'KeyM' && !e.repeat && avto) preklopiZvok(!glasno); if (/^(Arrow|Space)/.test(e.code) && (igra.stanje === 'meni' || premor) && e.code !== 'Space') { if (/Up|Down/.test(e.code)) { const D = ['cel', 'jutro', 'popoldne', 'tank']; igra.dan = D[(D.indexOf(igra.dan) + (e.code === 'ArrowUp' ? 3 : 1)) % 4]; igra.jutro = igra.dan === 'cel' || igra.dan === 'jutro'; } else igra.voznik = 1 - igra.voznik; poIzbiri(); } if (e.code === 'KeyR' && !e.repeat && avto && !premor && !stojiZaradiOtrok()) { igra.faza ? naPotDneva() : postavi(b.zadnji); for (const p of promet) if (Math.hypot(p.g.position.x - b.x, p.g.position.z - b.z) < 16) { p.s -= p.smer * 32; p.v = 0; } osveziKamero(0, true); } if (e.code === 'Escape' && !e.repeat && avto) vMeni(); });
 addEventListener('keyup', e => { tipke[e.code] = false; }); addEventListener('blur', () => { for (const k in tipke) tipke[k] = false; });
 let prej = 0, vs = 0, st = 0, hud = -1;
 // ───────────── Pešci na pločnikih (izmišljeni, narisani v skupinah, da so lahki za risanje) ─────────────
@@ -2422,7 +2473,7 @@ function robSveta(dt) { // ob zapori opozori, preko roba zemljevida pa se ne da
   for (const p of ZAPORE) { const dx = p.x - b.x, dz = p.z - b.z; if (dx * dx + dz * dz < 2025 && b.vx * dx + b.vz * dz > 0) { zapT = 9; opozori('Delo na cesti! Tukaj ne gre naprej – obrni.', 'rob', 4.5); return; } }
   if (rob > 784) { zapT = 6; opozori('Tukaj se zemljevid konča. Obrni nazaj!', 'rob', 4); }
 }
-function posodobi(dt) { uCas.value += dt; const n = Math.max(1, Math.ceil(dt * 120)); if (stojiZaradiOtrok()) b.vx = b.vz = b.v = 0; for (let i = 0; i < n; i++) korak(dt / n); robSveta(dt); voziPesce(dt); potek(dt); voziPromet(dt); risiZemljevid(); osveziAvto(dt); osveziKamero(dt); voziVreme(dt); osveziUcinke(dt); osveziZnake(dt); zvokVoznje(dt); osveziSonce(); scene.userData.nebo.position.copy(camera.position); for (const k of klopotci) k.rotation.z += dt * 2.6; const h = Math.round(Math.abs(b.v) * 3.6); if (h !== hud) el('kmh').textContent = hud = h; }
+function posodobi(dt) { uCas.value += dt; const n = Math.max(1, Math.ceil(dt * 120)); if (stojiZaradiOtrok()) b.vx = b.vz = b.v = 0; for (let i = 0; i < n; i++) korak(dt / n); robSveta(dt); voziPesce(dt); potek(dt); voziPromet(dt); grdaVoznja(dt); voziMahalce(dt); risiZemljevid(); osveziAvto(dt); osveziKamero(dt); voziVreme(dt); osveziUcinke(dt); osveziZnake(dt); zvokVoznje(dt); osveziSonce(); scene.userData.nebo.position.copy(camera.position); for (const k of klopotci) k.rotation.z += dt * 2.6; const h = Math.round(Math.abs(b.v) * 3.6); if (h !== hud) el('kmh').textContent = hud = h; }
 function zanka(t) {
   requestAnimationFrame(zanka); const d = (t - prej) / 1000; prej = t; if (!premor) { vnosi(); posodobi(clamp(d, .001, .05)); } renderer.render(scene, camera);
   // na počasnejših računalnikih samodejno zniža kakovost
