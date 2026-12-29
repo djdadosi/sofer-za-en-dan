@@ -113,24 +113,24 @@ body.nizek #rZ{width:190px;height:78px}body.nizek #rP{width:78px;height:160px}bo
 @media(max-height:560px),(max-width:560px){#nalagam #silh{width:auto;max-width:78%;height:min(26cqh,96px);margin:0 auto min(8px,2cqh)}#nalagam h1{font-size:min(36px,12.5cqh)!important;line-height:1.1;margin:0}#nalagam #podnN{font-size:min(18px,6.4cqh)!important;line-height:1.25;margin:min(6px,1.4cqh) 0 0!important}#nalagam #trasi{font-size:min(16px,5.7cqh)!important;line-height:1.25;margin:min(5px,1.2cqh) 0 0!important}#nalagam #stanje{font-size:min(18px,6.2cqh)!important;line-height:1.25;margin:min(12px,2.6cqh) 0 0!important}}
 /* zelo nizek ležeč zaslon (telefon z vidnimi vrsticami brskalnika): meni brez drsenja */
 @media(max-height:330px) and (orientation:landscape){body.dotik.tel #meni{padding-top:6px!important;padding-bottom:6px!important}body.tel #meni h1,body.tel #meni #podn,body.tel #meni #stevecV,body.tel #meni .izb button small{display:none!important}body.tel #meni .st{gap:4px}body.tel #meni h2{font-size:12px!important;margin:0!important;line-height:1.2}body.tel #meni #delD{gap:3px}body.tel #meni #delD[hidden]{display:none}body.tel #meni .izb{gap:4px!important}body.tel #meni .izb button,body.tel #meni .izb.vr button{min-height:30px!important;padding:2px 4px!important;font-size:14px!important;border-radius:9px}body.tel #meni #opis{min-height:0!important;font-size:12px;line-height:1.25}body.tel #zvokG{min-height:30px;font-size:12px;padding:3px 10px}body.tel #glas{height:24px}body.tel #start{gap:6px}body.tel #start button{padding:6px 6px!important;font-size:16px!important}body.tel.panoP #start{flex-wrap:nowrap}body.tel.panoP #start #nadaljuj{flex:1.5 1 0}body.tel.panoP #start button{font-size:13px!important}body.tel #posod{display:none}}
-/* obvestila na sredini zaslona, malo nad polovico: zgoraj navodilo, pod njim opozorilo */
-#sporocilo,body #sporocilo,body.vodi #sporocilo,body.dotik.tel #sporocilo,body.dotik.tel.nizek #sporocilo{top:36%!important;left:50%!important;transform:translate(-50%,-100%)!important;width:max-content;max-width:min(620px,62vw)!important;box-shadow:0 4px 18px rgba(0,0,0,.28);pointer-events:none}
-#opozorilo,body #opozorilo,body.dotik.tel #opozorilo{top:calc(36% + 10px)!important;left:50%!important;transform:translateX(-50%)!important;width:max-content;max-width:min(560px,60vw)!important;font-size:19px;padding:10px 20px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.28);pointer-events:none}
-body.tel #sporocilo,body.dotik.tel #sporocilo,body.dotik.tel.nizek #sporocilo{top:43%!important;max-width:46%!important;font-size:15px}
-body.tel #opozorilo,body.dotik.tel #opozorilo{top:calc(43% + 6px)!important;max-width:46%!important;font-size:15px;padding:6px 14px}
-@media(max-height:330px) and (orientation:landscape){body.tel #sporocilo,body.dotik.tel #sporocilo,body.dotik.tel.nizek #sporocilo{top:58%!important}body.tel #opozorilo,body.dotik.tel #opozorilo{top:calc(58% + 5px)!important}}
+/* obvestila tik pod sivim okvirom za smer; drugo obvestilo se zloži takoj pod prvo */
+#obvestila{position:fixed;top:84px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;max-width:min(620px,46vw);pointer-events:none}
+#obvestila>div,body #obvestila #sporocilo,body #obvestila #opozorilo{position:static!important;transform:none!important;width:auto;max-width:100%!important;font-size:19px;padding:10px 20px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#obvestila>div:not([style*="opacity: 1"]){display:none}
+@media(min-width:901px) and (max-width:1300px){body.vodi:not(.tel) #obvestila{left:42%;max-width:max(220px,calc(84vw - 580px))}}
+body.tel #obvestila{top:100px;left:52%;gap:5px;max-width:46%}body.tel #obvestila #sporocilo,body.tel #obvestila #opozorilo{font-size:14px;padding:5px 13px}
 </style>
 </head>
 <body>
 <div id="hud"><div id="kmh">0</div><span>km/h</span></div>
 <div id="ura" hidden><div id="cas">0:00</div><span id="casT">min do pouka</span></div>
 <div id="namig"><b>↑ ↓ ← →</b> ali <b>W A S D</b> vožnja &nbsp;·&nbsp; <b>Space</b> ročna zavora &nbsp;·&nbsp; <b>R</b> nazaj na cesto &nbsp;·&nbsp; <b>M</b> zvok<br><b>H</b> hupa &nbsp;·&nbsp; <b>C</b> ali <b>srednji klik</b> pogled &nbsp;·&nbsp; <b>Esc</b> meni</div>
-<div id="posod">Posodobljeno 29. 12. 2026 ob 9.06</div>
+<div id="posod">Posodobljeno 29. 12. 2026 ob 9.48</div>
 <div id="vir">© OpenStreetMap contributors · višine: GURS (CLSS)</div>
-<div id="sporocilo" role="status"></div>
+<div id="obvestila"><div id="sporocilo" role="status"></div><div id="opozorilo" role="status"></div></div>
 <div id="vodnik" hidden><svg id="vodnikP" viewBox="0 0 48 48"><path d="M24 4 41 26H30v18H18V26H7z"/></svg><span id="vodnikT"></span></div>
 <div id="gorivo" hidden><span>Gorivo</span><i><b id="gorivoB"></b></i></div>
-<div id="opozorilo" role="status"></div>
+
 <div id="urnik" hidden><div id="urnikC">7.30</div><div id="urnikT"></div></div>
 <div id="tocilo" hidden><div class="v"><span>Natočeno</span><b id="tociloL">0,0 l</b></div><div class="v"><span>Znesek</span><b id="tociloE">0,00 €</b></div><i><b id="tociloB"></b></i><button id="toci">Drži in toči</button><button id="preskoci" hidden>Preskoči plačilo ▶</button></div>
 <div id="karta"><canvas id="zemljevid"></canvas><div id="kam"></div><div id="legenda">
